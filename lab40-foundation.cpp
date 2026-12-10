@@ -1,0 +1,127 @@
+//COMSC-210 | Lab 40 | Eric-Giulio Hedes
+#include <iostream>
+#include <iomanip>
+#include <stack>
+#include <queue>
+#include <unordered_map>
+#include <vector>
+#include <string>
+#include <fstream>
+using namespace std;
+
+//Global constant for size
+const int SIZE = 20;
+
+//Struct
+class Photo
+{
+    //Private values
+    private:
+        string fileName, fileType;
+        int date[3], id;
+    //Public values
+    public:
+        //Getters
+        int getDay() { return date[0]; }
+        int getMonth() { return date[1]; }
+        int getYear() { return date[2]; }
+        int getID() { return id; }
+        string getName() { return fileName; }
+        string getType() { return fileType; }
+
+        //Setters
+        int setDay(int d) { date[0] = d; }
+        int setMonth(int m) { date[1] = m; }
+        int setYear(int y) { date[2] = y; }
+        int setDate(int d, int m, int y) { date[0] = d; date[1] = m; date[2] = y; }
+        void setName(string n) { fileName = n; }
+        void setType(string t) { fileType = t; }
+        void setID(int i) { i = id; }
+
+        //Constructors
+        Photo() { setName("IMG_0000"); setType(".png"); setDate(rand() % 30 + 1, rand() % 12 + 1, 2005 + (rand() % 22)); }
+        Photo(string n) { setName(n); setType(".png"); setDate(rand() % 30 + 1, rand() % 12 + 1, 2005 + (rand() % 22)); }
+        Photo(string n, string t) { setName(n); setType(t); setDate(rand() % 30 + 1, rand() % 12 + 1, 2005 + (rand() % 22)); }
+        Photo(string n, string t, int d) { setName(n); setType(t); setDate(d, rand() % 12 + 1, 2005 + (rand() % 22)); }
+        Photo(string n, string t, int d, int m) { setName(n); setType(t); setDate(d, m, 2005 + (rand() % 22)); }
+        Photo(string n, string t, int d, int m, int y) { setName(n); setType(t); setDate(d, m, y); }
+
+        //Printing mechanic
+        void print()
+        {
+            cout << "Photo Information:" << endl;
+            cout << "-----------------------" << endl;
+            cout << "Name: " << getName() << getType() << endl;
+            cout << "Date: " << getMonth() << "-" << getDay() << "-" << getYear() << endl;
+            cout << "ID: " << getID() << endl;
+        }
+};
+
+//Start of main()
+int main()
+{
+    //Random seed generator
+    srand(time(0));
+
+    ifstream ftypes("filetypes.txt");
+    vector<string> fileTypes;
+    vector<Photo> cameraRoll;
+
+    //Add up the filetypes
+    string s;
+    while(getline(ftypes, s)) {
+        fileTypes.push_back(s);
+    }
+
+    //Create the list & fill them up with the constructor
+    for (int i = 0; i < SIZE; i++)
+    {
+        string imageName = "IMG_" + to_string(rand() % 9999);
+        int fileLimit = rand() % fileTypes.size();
+        cameraRoll.push_back(Photo(imageName, fileTypes[fileLimit]));
+    }
+
+    //Set up the variables
+    int choice = 0;
+    int image_index = 0;
+
+    //Print a welcoming messgae
+    cout << "Welcome to your very own Camera Roll." << endl;
+
+    //Set up the menu
+    while (choice != 6)
+    {
+        //Print out the choices
+        for (int i = 0; i < 30; i++) cout << "-";
+        cout << endl << "Current Photo Index: " << image_index << endl;
+        for (int i = 0; i < 30; i++) cout << "-";
+        cout << endl << "[1] Analyze Photo\n[2] Next Photo (coming soon)\n[3] Previous Photo (coming soon)" << endl;
+        cout << "[4] Print IDs (coming soon)\n[5] Find photo by ID (coming soon)\n[6] Exit" << endl;
+        //Prompt the user to enter a choice
+        cout << "Choice --> ";
+        cin >> choice;
+        cin.ignore(1000, 10);
+
+        //Validation loop
+        while (choice < 1 || choice > 6)
+        {
+            cout << "ERROR: Please enter a value between 1 and 6." << endl;
+            //Prompt the user to try again
+            cout << "Choice --> ";
+            cin >> choice;
+            cin.ignore(1000, 10);
+        }
+
+        //Use a switch statement to check the options
+        switch (choice)
+        {
+            case 1: //Analyze Photo
+                //Print the information of the current index
+                cameraRoll[image_index].print();
+                break;
+        }
+    }
+
+    //Print an exiting message
+    cout << "You have exited the Camera Roll." << endl;
+}

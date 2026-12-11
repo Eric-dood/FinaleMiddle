@@ -36,7 +36,7 @@ class Photo
         int setDate(int d, int m, int y) { date[0] = d; date[1] = m; date[2] = y; }
         void setName(string n) { fileName = n; }
         void setType(string t) { fileType = t; }
-        void setID(int i) { i = id; }
+        void setID(int i) { id = i; }
 
         //Constructors
         Photo() { setName("IMG_0000"); setType(".png"); setDate(rand() % 30 + 1, rand() % 12 + 1, 2005 + (rand() % 22)); }
@@ -85,8 +85,8 @@ int main()
     int choice = 0;
     int image_index = 0;
     //Set up prev & next images
-    stack<Photo> prev;
-    queue<Photo> next;
+    stack<int> prev;
+    queue<int> next;
 
     //Print a welcoming messgae
     cout << "Welcome to your very own Camera Roll." << endl;
@@ -98,7 +98,7 @@ int main()
         for (int i = 0; i < 30; i++) cout << "-";
         cout << endl << "Current Photo Index: " << image_index << endl;
         for (int i = 0; i < 30; i++) cout << "-";
-        cout << endl << "[1] Analyze Photo\n[2] Next Photo (coming soon)\n[3] Previous Photo (coming soon)" << endl;
+        cout << endl << "[1] Analyze Photo\n[2] Next Photo (coming soon)\n[3] Previous Photo" << endl;
         cout << "[4] Print IDs (coming soon)\n[5] Find photo by ID (coming soon)\n[6] Exit" << endl;
         //Prompt the user to enter a choice
         cout << "Choice --> ";
@@ -119,18 +119,23 @@ int main()
         switch (choice)
         {
             case 1: //Analyze Photo
+            {
                 //Print the information of the current index
                 cameraRoll[image_index].print();
                 break;
+            }
             case 3: //Previous Photo
-                for (int i = 0; i < cameraRoll.size(); i++)
+            {
+                if (!prev.empty())
                 {
-                    while (!prev.empty() && prev.top() <= cameraRoll[i])
-                        prev.pop();
-                    if (!prev.empty())
-                        prevPhoto[i] = prev.top();
+                    image_index = prev.top();
+                    prev.pop();
+                    cout << "Moved to previous photo - Index: " << image_index << endl;
                 }
+                else
+                    cout << "No previous photos found." << endl;
                 break;
+            }
         }
     }
 

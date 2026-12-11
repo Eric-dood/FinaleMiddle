@@ -7,6 +7,8 @@
 #include <vector>
 #include <string>
 #include <fstream>
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 
 //Global constant for size
@@ -76,8 +78,16 @@ int main()
 
     //Add up the filetypes
     string s;
-    while(getline(ftypes, s)) {
-        fileTypes.push_back(s);
+    //Check if the filetypes.txt file exists
+    if (ftypes.good())
+    {
+        while(getline(ftypes, s)) {
+            fileTypes.push_back(s);
+        }
+    }
+    //Otherwise add temporary variables
+    else {
+        fileTypes = { ".png", ".jpg", ".bmp" };
     }
 
     //Create the list & fill them up with the constructor
@@ -87,7 +97,7 @@ int main()
         int fileLimit = rand() % fileTypes.size();
         cameraRoll.push_back(Photo(imageName, fileTypes[fileLimit]));
         //Also fill up the next photo list
-        next.push(i);
+        if (i > 0) next.push(i);
     }
 
     //Set up the variables
@@ -152,8 +162,8 @@ int main()
             {
                 if (!prev.empty())
                 {
-                    //Pop the next queue element
-                    next.pop();
+                    //Save the current index to the previous history (that'll be useful for function 3)
+                    next.push(image_index);
                     //Set the image index to the previous index
                     image_index = prev.top();
                     //Pop it as well

@@ -65,7 +65,7 @@ int main()
 
     ifstream ftypes("filetypes.txt");
     vector<string> fileTypes;
-    vector<Photo> cameraRoll;
+    vector<Photo> cameraRoll, prevPhoto, nextPhoto;
 
     //Add up the filetypes
     string s;
@@ -84,6 +84,9 @@ int main()
     //Set up the variables
     int choice = 0;
     int image_index = 0;
+    //Set up prev & next images
+    stack<Photo> prev;
+    queue<Photo> next;
 
     //Print a welcoming messgae
     cout << "Welcome to your very own Camera Roll." << endl;
@@ -120,6 +123,14 @@ int main()
                 cameraRoll[image_index].print();
                 break;
             case 3: //Previous Photo
+                for (int i = 0; i < cameraRoll.size(); i++)
+                {
+                    while (!prev.empty() && prev.top() <= cameraRoll[i])
+                        prev.pop();
+                    if (!prev.empty())
+                        prevPhoto[i] = prev.top();
+                }
+                break;
         }
     }
 

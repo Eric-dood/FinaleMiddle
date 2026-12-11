@@ -1,4 +1,4 @@
-//COMSC-210 | Lab 40 | Eric-Giulio Hedes
+//COMSC-210 | Lab 41 | Eric-Giulio Hedes
 #include <iostream>
 #include <iomanip>
 #include <stack>
@@ -63,9 +63,16 @@ int main()
     //Random seed generator
     srand(time(0));
 
+    //Open the filetypes file
     ifstream ftypes("filetypes.txt");
+
+    //Set up the vectors
     vector<string> fileTypes;
     vector<Photo> cameraRoll, prevPhoto, nextPhoto;
+
+    //Set up prev & next images
+    stack<int> prev;
+    queue<int> next;
 
     //Add up the filetypes
     string s;
@@ -79,14 +86,13 @@ int main()
         string imageName = "IMG_" + to_string(rand() % 9999);
         int fileLimit = rand() % fileTypes.size();
         cameraRoll.push_back(Photo(imageName, fileTypes[fileLimit]));
+        //Also fill up the next photo list
+        next.push(i);
     }
 
     //Set up the variables
     int choice = 0;
     int image_index = 0;
-    //Set up prev & next images
-    stack<int> prev;
-    queue<int> next;
 
     //Print a welcoming messgae
     cout << "Welcome to your very own Camera Roll." << endl;
@@ -98,7 +104,7 @@ int main()
         for (int i = 0; i < 30; i++) cout << "-";
         cout << endl << "Current Photo Index: " << image_index << endl;
         for (int i = 0; i < 30; i++) cout << "-";
-        cout << endl << "[1] Analyze Photo\n[2] Next Photo (coming soon)\n[3] Previous Photo" << endl;
+        cout << endl << "[1] Analyze Photo\n[2] Next Photo\n[3] Previous Photo" << endl;
         cout << "[4] Print IDs (coming soon)\n[5] Find photo by ID (coming soon)\n[6] Exit" << endl;
         //Prompt the user to enter a choice
         cout << "Choice --> ";
@@ -124,16 +130,40 @@ int main()
                 cameraRoll[image_index].print();
                 break;
             }
+            case 2: //Next Photo
+            {
+                if (!next.empty())
+                {
+                    //Save the current index to the previous history (that'll be useful for function 3)
+                    prev.push(image_index);
+                    //Set the index to be the front queue
+                    image_index = next.front();
+                    //Pop the previous index in the next queue
+                    next.pop();
+                    //Print a message
+                    cout << "Moved to the next photo - Index: " << image_index << endl;
+                }
+                else //Otherwise if there are no more next images left, print a message about it.
+                    cout << "You've reached the end - Index: " << image_index << endl;
+                
+                break;
+            }
             case 3: //Previous Photo
             {
                 if (!prev.empty())
                 {
+                    //Pop the next queue element
+                    next.pop();
+                    //Set the image index to the previous index
                     image_index = prev.top();
+                    //Pop it as well
                     prev.pop();
-                    cout << "Moved to previous photo - Index: " << image_index << endl;
+                    //Print a message that we have moved to the previous index.
+                    cout << "Moved to a previous photo - Index: " << image_index << endl;
                 }
-                else
-                    cout << "No previous photos found." << endl;
+                else //Otherwise if there are no more previous images left, print a message about it.
+                    cout << "You've reached the start - Index: " << image_index << endl;
+                
                 break;
             }
         }

@@ -2,7 +2,7 @@
 #include <iostream>
 #include <iomanip>
 #include <stack>
-#include <queue>
+#include <deque>
 #include <unordered_map>
 #include <vector>
 #include <string>
@@ -74,7 +74,7 @@ int main()
 
     //Set up prev & next images
     stack<int> prev;
-    queue<int> next;
+    deque<int> next;
 
     //Add up the filetypes
     string s;
@@ -97,7 +97,7 @@ int main()
         int fileLimit = rand() % fileTypes.size();
         cameraRoll.push_back(Photo(imageName, fileTypes[fileLimit]));
         //Also fill up the next photo list
-        if (i > 0) next.push(i);
+        if (i > 0) next.push_back(i);
     }
 
     //Set up the variables
@@ -149,7 +149,7 @@ int main()
                     //Set the index to be the front queue
                     image_index = next.front();
                     //Pop the previous index in the next queue
-                    next.pop();
+                    next.pop_front();
                     //Print a message
                     cout << "Moved to the next photo - Index: " << image_index << endl;
                 }
@@ -163,7 +163,7 @@ int main()
                 if (!prev.empty())
                 {
                     //Save the current index to the previous history (that'll be useful for function 3)
-                    next.push(image_index);
+                    next.push_front(image_index);
                     //Set the image index to the previous index
                     image_index = prev.top();
                     //Pop it as well

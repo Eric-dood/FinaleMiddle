@@ -32,10 +32,10 @@ class Photo
         string getType() { return fileType; }
 
         //Setters
-        int setDay(int d) { date[0] = d; }
-        int setMonth(int m) { date[1] = m; }
-        int setYear(int y) { date[2] = y; }
-        int setDate(int d, int m, int y) { date[0] = d; date[1] = m; date[2] = y; }
+        void setDay(int d) { date[0] = d; }
+        void setMonth(int m) { date[1] = m; }
+        void setYear(int y) { date[2] = y; }
+        void setDate(int d, int m, int y) { date[0] = d; date[1] = m; date[2] = y; }
         void setName(string n) { fileName = n; }
         void setType(string t) { fileType = t; }
         void setID(int i) { id = i; }

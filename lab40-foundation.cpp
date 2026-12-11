@@ -119,6 +119,7 @@ int main()
                 //Print the information of the current index
                 cameraRoll[image_index].print();
                 break;
+            case 3: //Previous Photo
         }
     }
 
